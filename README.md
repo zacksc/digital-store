@@ -3,7 +3,7 @@
 Projeto final de Front-end do **Geração Tech 4.0** — uma loja de tênis construída
 em React a partir da documentação e do design do *Digital Store / Drip Store*.
 
-🔗 **Demo:** _(adicionar o link da Vercel após o deploy)_
+🔗 **Demo:** <https://digital-store-lemon-zeta.vercel.app>
 
 ## Tecnologias
 
