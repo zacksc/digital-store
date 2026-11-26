@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom'
 import miniCart from '../../assets/mini-cart.svg'
 import Logo from '../Logo'
 
@@ -65,18 +65,18 @@ export default function Header() {
 
         {/* Área de redirecionamento + carrinho. */}
         <div className="order-2 ml-auto flex items-center gap-6 lg:order-3">
-          <a
-            href="/cadastro"
+          <Link
+            to="/cadastro"
             className="hidden text-base text-dark-gray-2 underline decoration-dark-gray-2 transition-colors hover:text-primary sm:inline"
           >
             Cadastre-se
-          </a>
-          <a
-            href="/entrar"
+          </Link>
+          <Link
+            to="/entrar"
             className="flex h-10 w-[114px] items-center justify-center rounded border-0 bg-primary text-sm font-bold text-white transition-colors hover:bg-tertiary"
           >
             Entrar
-          </a>
+          </Link>
           <img src={miniCart} alt="" aria-hidden="true" width={24} height={24} className="shrink-0" />
 
           <button

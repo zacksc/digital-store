@@ -1,16 +1,22 @@
 import { Link } from 'react-router-dom'
+import kSwiss from '../../assets/produtos/k-swiss-v8.webp'
+import airForce from '../../assets/produtos/nike-air-force-1.webp'
 import Gallery from '../Gallery'
-import type { GalleryImage } from '../Gallery'
 
-type HeroProps = {
-  images: GalleryImage[]
-}
+/*
+ * Recortes exportados do arquivo do Figma. São imagens sem fundo, para o tênis
+ * aparecer direto sobre o cinza do banner, como no design.
+ */
+const SLIDES = [
+  { src: airForce, alt: 'Nike Air Force 1 branco com detalhes vermelhos' },
+  { src: kSwiss, alt: 'K-Swiss V8 branco com detalhes azuis e laranja' },
+]
 
 /**
  * Banner principal da home: texto da oferta à esquerda e slide de imagens à
  * direita, com indicadores em pontos.
  */
-export default function Hero({ images }: HeroProps) {
+export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-light-gray-3">
       <div className="mx-auto grid w-full max-w-[1440px] items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:gap-4 lg:px-25 lg:py-20">
@@ -38,18 +44,18 @@ export default function Hero({ images }: HeroProps) {
           {/* Malha de pontos decorativa do canto superior direito. */}
           <div
             aria-hidden="true"
-            className="absolute -top-6 -right-2 hidden h-[150px] w-[150px] lg:block"
+            className="absolute -top-4 right-0 hidden h-[150px] w-[150px] lg:block"
             style={{
               backgroundImage: 'radial-gradient(var(--color-warning) 1.5px, transparent 1.5px)',
               backgroundSize: '14px 14px',
-              opacity: 0.5,
+              opacity: 0.45,
             }}
           />
 
           <Gallery
-            images={images}
+            images={SLIDES}
             width="640"
-            height="520"
+            height="506"
             indicators="dots"
             slideClassName="bg-transparent"
             fit="contain"

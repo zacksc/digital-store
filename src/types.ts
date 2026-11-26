@@ -5,7 +5,7 @@ export type Product = {
   /** Imagem usada nos cartões de listagem. */
   image: string
   /** Galeria exibida na página de visualização do produto. */
-  images: string[]
+  images: { src: string; bg?: string }[]
   price: number
   priceDiscount?: number
   reference: string

@@ -19,12 +19,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   return (
     <div className="grid gap-10 lg:grid-cols-[700px_1fr] lg:gap-16">
       <Gallery
-        images={product.images.map((src) => ({ src, alt: product.name }))}
+        images={product.images.map((image) => ({ ...image, alt: product.name }))}
         width="700"
         height="570"
         radius="4px"
         showThumbs
-        slideClassName="bg-secondary/30"
+        slideClassName="bg-white"
         fit="contain"
       />
 

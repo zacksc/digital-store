@@ -2,7 +2,7 @@ import { useState } from 'react'
 import arrowLeft from '../../assets/arrow-left.svg'
 import arrowRight from '../../assets/arrow-right.svg'
 
-export type GalleryImage = { src: string; alt?: string }
+export type GalleryImage = { src: string; alt?: string; bg?: string }
 
 type GalleryProps = {
   images: GalleryImage[]
@@ -44,7 +44,7 @@ export default function Gallery({
 
   // Se a lista de imagens mudar (outro produto, por exemplo), volta para a primeira.
   // A chave é derivada dos caminhos porque o array chega novo a cada renderização.
-  const imagesKey = images.map((image) => image.src).join('|')
+  const imagesKey = images.map((image) => `${image.src}:${image.bg ?? ''}`).join('|')
   const [previousKey, setPreviousKey] = useState(imagesKey)
 
   if (imagesKey !== previousKey) {
@@ -73,13 +73,18 @@ export default function Gallery({
           style={{ transform: `translateX(-${current * 100}%)` }}
         >
           {images.map((image, index) => (
-            <img
-              key={image.src}
-              src={image.src}
-              alt={image.alt ?? `Imagem ${index + 1} de ${images.length}`}
-              className={`h-full w-full shrink-0 ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
-              style={{ borderRadius: radius }}
-            />
+            <div
+              key={`${image.src}-${index}`}
+              className="flex h-full w-full shrink-0 items-center justify-center"
+              style={{ backgroundColor: image.bg, borderRadius: radius }}
+            >
+              <img
+                src={image.src}
+                alt={image.alt ?? `Imagem ${index + 1} de ${images.length}`}
+                className={`h-full w-full ${fit === 'contain' ? 'object-contain p-8' : 'object-cover'}`}
+                style={{ borderRadius: radius }}
+              />
+            </div>
           ))}
         </div>
 
@@ -110,7 +115,7 @@ export default function Gallery({
         {indicators === 'dots' && (
           <ul className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
             {images.map((image, index) => (
-              <li key={`dot-${image.src}`}>
+              <li key={`dot-${image.src}-${index}`}>
                 <button
                   type="button"
                   onClick={() => setCurrent(index)}
@@ -129,7 +134,7 @@ export default function Gallery({
       {showThumbs && (
         <ul className="mt-6 flex flex-wrap gap-4">
           {images.map((image, index) => (
-            <li key={`thumb-${image.src}`}>
+            <li key={`thumb-${image.src}-${index}`}>
               <button
                 type="button"
                 onClick={() => setCurrent(index)}
@@ -144,8 +149,8 @@ export default function Gallery({
                   src={image.src}
                   alt=""
                   aria-hidden="true"
-                  className="h-full w-full object-cover"
-                  style={{ borderRadius: radius }}
+                  className="h-full w-full object-contain p-2"
+                  style={{ backgroundColor: image.bg, borderRadius: radius }}
                 />
               </button>
             </li>

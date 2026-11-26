@@ -1,12 +1,14 @@
+import kSwiss from '../assets/produtos/k-swiss-v8.webp'
+import airForce from '../assets/produtos/nike-air-force-1.webp'
 import type { Product } from '../types'
 
-const GALERIA = [
-  '/produc-image-1.jpeg',
-  '/produc-image-2.jpeg',
-  '/produc-image-3.jpeg',
-  '/produc-image-4.jpeg',
-  '/produc-image-5.jpeg',
-]
+/*
+ * No Figma, a galeria do produto mostra o mesmo tênis sobre fundos de cores
+ * diferentes. As cores abaixo são as das miniaturas do design.
+ */
+const FUNDOS_DA_GALERIA = ['#E2E3F8', '#FBE8D2', '#FBD8D8', '#E8DCC4', '#FFFFFF']
+
+const GALERIA = FUNDOS_DA_GALERIA.map((bg) => ({ src: airForce, bg }))
 
 const DESCRICAO =
   'Confeccionado em material leve e respirável, este modelo acompanha o pé em cada passada. ' +
@@ -22,7 +24,7 @@ export const products: Product[] = [
   {
     id: '1',
     name: 'K-Swiss V8 - Masculino',
-    image: '/product-thumb-1.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 200,
     priceDiscount: 149.9,
@@ -40,7 +42,7 @@ export const products: Product[] = [
   {
     id: '2',
     name: 'Nike Air Max 90 - Feminino',
-    image: '/product-thumb-2.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 599.9,
     priceDiscount: 399.9,
@@ -58,7 +60,7 @@ export const products: Product[] = [
   {
     id: '3',
     name: 'Adidas Ultraboost Light - Unissex',
-    image: '/product-thumb-3.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 899.9,
     reference: 'REF: 38416713',
@@ -75,7 +77,7 @@ export const products: Product[] = [
   {
     id: '4',
     name: 'Puma Suede Classic - Masculino',
-    image: '/product-thumb-4.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 349.9,
     priceDiscount: 279.9,
@@ -93,7 +95,7 @@ export const products: Product[] = [
   {
     id: '5',
     name: 'Balenciaga Triple S - Unissex',
-    image: '/product-thumb-5.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 2499.9,
     priceDiscount: 1999.9,
@@ -111,7 +113,7 @@ export const products: Product[] = [
   {
     id: '6',
     name: 'Nike Revolution 6 - Masculino',
-    image: '/product-thumb-1.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 329.9,
     priceDiscount: 249.9,
@@ -129,7 +131,7 @@ export const products: Product[] = [
   {
     id: '7',
     name: 'Adidas Grand Court - Feminino',
-    image: '/product-thumb-2.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 299.9,
     reference: 'REF: 38416717',
@@ -146,7 +148,7 @@ export const products: Product[] = [
   {
     id: '8',
     name: 'Puma RS-X Utility - Unissex',
-    image: '/product-thumb-3.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 749.9,
     priceDiscount: 549.9,
@@ -164,7 +166,7 @@ export const products: Product[] = [
   {
     id: '9',
     name: 'K-Swiss Hypercourt - Feminino',
-    image: '/product-thumb-4.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 459.9,
     reference: 'REF: 38416719',
@@ -181,7 +183,7 @@ export const products: Product[] = [
   {
     id: '10',
     name: 'Nike Air Force 1 - Unissex',
-    image: '/product-thumb-5.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 899.9,
     priceDiscount: 699.9,
@@ -199,7 +201,7 @@ export const products: Product[] = [
   {
     id: '11',
     name: 'Adidas Terrex Trail - Masculino',
-    image: '/product-thumb-1.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 1099.9,
     priceDiscount: 849.9,
@@ -217,7 +219,7 @@ export const products: Product[] = [
   {
     id: '12',
     name: 'Puma Deviate Nitro - Feminino',
-    image: '/product-thumb-2.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 1199.9,
     reference: 'REF: 38416722',
@@ -234,7 +236,7 @@ export const products: Product[] = [
   {
     id: '13',
     name: 'K-Swiss Court Pro - Masculino',
-    image: '/product-thumb-3.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 389.9,
     priceDiscount: 299.9,
@@ -252,7 +254,7 @@ export const products: Product[] = [
   {
     id: '14',
     name: 'Balenciaga Speed Runner - Feminino',
-    image: '/product-thumb-4.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 3299.9,
     priceDiscount: 2799.9,
@@ -270,7 +272,7 @@ export const products: Product[] = [
   {
     id: '15',
     name: 'Nike Pegasus Trail - Unissex',
-    image: '/product-thumb-5.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 979.9,
     reference: 'REF: 38416725',
@@ -287,7 +289,7 @@ export const products: Product[] = [
   {
     id: '16',
     name: 'Adidas Runfalcon 3 - Masculino',
-    image: '/product-thumb-1.jpeg',
+    image: kSwiss,
     images: GALERIA,
     price: 279.9,
     priceDiscount: 199.9,
@@ -302,18 +304,6 @@ export const products: Product[] = [
     sizes: ['40', '41', '42', '43'],
     colors: ['#1F1F1F', '#6A9EFF', '#FFFFFF'],
   },
-]
-
-/** Imagens do slide principal da página inicial. */
-export const homeSlides = [
-  { src: '/home-slide-1.jpeg' },
-  { src: '/home-slide-2.jpeg' },
-  { src: '/home-slide-3.jpeg' },
-  { src: '/home-slide-4.jpeg' },
-  { src: '/home-slide-5.jpeg' },
-  { src: '/home-slide-6.jpeg' },
-  { src: '/home-slide-7.jpeg' },
-  { src: '/home-slide-8.jpeg' },
 ]
 
 /** Coleções em destaque da página inicial. */

@@ -1,9 +1,10 @@
+import airJordan from '../../assets/produtos/nike-dunk-amarelo.webp'
 import CategoryCircles from '../../components/CategoryCircles'
 import Hero from '../../components/Hero'
 import ProductListing from '../../components/ProductListing'
 import Section from '../../components/Section'
 import SpecialOffer from '../../components/SpecialOffer'
-import { collections, homeSlides, products } from '../../data/products'
+import { collections, products } from '../../data/products'
 import Layout from '../Layout'
 
 /** Página inicial: banner, coleções, categorias, produtos em alta e oferta. */
@@ -12,7 +13,7 @@ export default function HomePage() {
 
   return (
     <Layout>
-      <Hero images={homeSlides} />
+      <Hero />
 
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 lg:px-25 lg:py-16">
         <Section title="Coleções em destaque" titleAlign="center">
@@ -48,7 +49,7 @@ export default function HomePage() {
       </div>
 
       <SpecialOffer
-        image="/home-slide-4.jpeg"
+        image={airJordan}
         eyebrow="Oferta especial"
         title="Air Jordan edição de colecionador"
         description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."

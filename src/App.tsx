@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
+import SignUpPage from './pages/SignUpPage'
 import ProductListingPage from './pages/ProductListingPage'
 import ProductViewPage from './pages/ProductViewPage'
 import ScrollToTop from './components/ScrollToTop'
@@ -16,6 +18,8 @@ export default function App() {
             na mesma página para não perder a query string da busca. */}
         <Route path="/products" element={<ProductListingPage />} />
         <Route path="/product/:id" element={<ProductViewPage />} />
+        <Route path="/entrar" element={<LoginPage />} />
+        <Route path="/cadastro" element={<SignUpPage />} />
         {/* Qualquer rota desconhecida cai na home. */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
