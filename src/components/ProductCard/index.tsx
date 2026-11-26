@@ -1,0 +1,69 @@
+import { Link } from 'react-router-dom'
+import { formatPrice } from '../../utils/format'
+
+type ProductCardProps = {
+  image: string
+  name: string
+  price: number
+  /** Quando informado, `price` passa a ser exibido riscado e em cinza. */
+  priceDiscount?: number
+  /** Opcional: torna o cartão clicável, levando para /product/:id. */
+  id?: string
+}
+
+/**
+ * Cartão com as informações principais de um produto: imagem, nome, preço e
+ * preço com desconto.
+ */
+export default function ProductCard({ image, name, price, priceDiscount, id }: ProductCardProps) {
+  const hasDiscount = priceDiscount !== undefined
+
+  const content = (
+    <>
+      <div className="overflow-hidden rounded bg-white">
+        <img
+          src={image}
+          alt={name}
+          width={292}
+          height={321}
+          loading="lazy"
+          className="aspect-[292/321] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
+
+      <p className="mt-4 text-xs font-bold tracking-wider text-light-gray uppercase">Tênis</p>
+      <h3 className="mt-1 text-base text-dark-gray-2">{name}</h3>
+
+      <p className="mt-2 flex items-center gap-2">
+        <span
+          className={
+            hasDiscount
+              ? 'text-base text-light-gray line-through'
+              : 'text-2xl font-bold text-dark-gray'
+          }
+        >
+          {formatPrice(price)}
+        </span>
+
+        {hasDiscount && (
+          <span className="text-2xl font-bold text-dark-gray">{formatPrice(priceDiscount)}</span>
+        )}
+      </p>
+    </>
+  )
+
+  if (!id) {
+    return <article className="group">{content}</article>
+  }
+
+  return (
+    <article className="group">
+      <Link
+        to={`/product/${id}`}
+        className="block rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+      >
+        {content}
+      </Link>
+    </article>
+  )
+}

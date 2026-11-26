@@ -1,0 +1,74 @@
+import type { ReactNode } from 'react'
+import starIcon from '../../assets/star-icon.svg'
+import { formatPrice } from '../../utils/format'
+
+type BuyBoxProps = {
+  name: string
+  reference: string
+  /** Nota média do produto, exibida na caixa amarela. */
+  stars: number
+  /** Quantidade de avaliações recebidas. */
+  rating: number
+  price: number
+  /** Quando informado, `price` vira texto pequeno e riscado. */
+  priceDiscount?: number
+  description: string
+  /** Variações do produto, normalmente <ProductOptions />. */
+  children?: ReactNode
+}
+
+/**
+ * Caixa de compra: reúne as informações objetivas do produto e o call to action.
+ */
+export default function BuyBox({
+  name,
+  reference,
+  stars,
+  rating,
+  price,
+  priceDiscount,
+  description,
+  children,
+}: BuyBoxProps) {
+  const hasDiscount = priceDiscount !== undefined
+
+  return (
+    <div className="w-full">
+      <h1 className="text-[32px] leading-tight font-bold text-dark-gray">{name}</h1>
+      <p className="mt-2 text-xs text-dark-gray-3">{reference}</p>
+
+      <div className="mt-4 flex items-center gap-3">
+        <span className="flex items-center gap-1 rounded bg-warning px-2 py-1 text-sm font-bold text-white">
+          {stars.toFixed(1)}
+          <img src={starIcon} alt="" aria-hidden="true" width={14} height={14} />
+        </span>
+        <span className="text-sm text-light-gray">({rating} avaliações)</span>
+      </div>
+
+      <div className="mt-6 flex items-center gap-3">
+        {hasDiscount ? (
+          <>
+            <span className="text-[32px] font-bold text-dark-gray-2">
+              {formatPrice(priceDiscount)}
+            </span>
+            <span className="text-base text-light-gray-2 line-through">{formatPrice(price)}</span>
+          </>
+        ) : (
+          <span className="text-[32px] font-bold text-dark-gray-2">{formatPrice(price)}</span>
+        )}
+      </div>
+
+      <h2 className="mt-8 text-base font-bold text-dark-gray-2">Descrição do produto</h2>
+      <p className="mt-2 text-sm leading-relaxed text-dark-gray-2">{description}</p>
+
+      {children && <div className="mt-8 flex flex-col gap-6">{children}</div>}
+
+      <button
+        type="button"
+        className="mt-8 h-[60px] w-full max-w-[220px] rounded bg-warning text-base font-bold text-white transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-dark-gray focus-visible:outline-none"
+      >
+        COMPRAR
+      </button>
+    </div>
+  )
+}
