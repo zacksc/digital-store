@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import Breadcrumb from '../../components/Breadcrumb'
 import ProductDetails from '../../components/ProductDetails'
 import ProductListing from '../../components/ProductListing'
 import Section from '../../components/Section'
@@ -13,7 +14,7 @@ export default function ProductViewPage() {
   if (!product) {
     return (
       <Layout>
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-24 text-center lg:px-20">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-24 text-center lg:px-25">
           <h1 className="text-2xl font-bold text-dark-gray">Produto não encontrado</h1>
           <p className="mt-2 text-dark-gray-3">
             O produto que você procura não existe ou saiu do catálogo.
@@ -37,13 +38,25 @@ export default function ProductViewPage() {
 
   return (
     <Layout>
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-10 lg:px-20 lg:py-14">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 lg:px-25">
+        <Breadcrumb
+          items={[
+            { label: 'Home', to: '/' },
+            { label: 'Produtos', to: '/produtos' },
+            { label: product.category, to: `/produtos?filter=${product.category}` },
+            { label: product.brand, to: `/produtos?filter=${product.brand}` },
+            { label: product.name },
+          ]}
+        />
+      </div>
+
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 lg:px-25 lg:py-10">
         <ProductDetails key={product.id} product={product} />
       </div>
 
-      <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 lg:px-20 lg:pb-24">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 lg:px-25 lg:pb-24">
         <Section
-          title="Produtos recomendados"
+          title="Produtos Relacionados"
           titleAlign="left"
           link={{ text: 'Ver todos', href: '/produtos' }}
         >

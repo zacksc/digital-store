@@ -60,17 +60,14 @@ export default function ProductListingPage() {
   }, [term, brands, categories, genders, states, order])
 
   const total = visibleProducts.length
-  const title = `${total} ${total === 1 ? 'produto encontrado' : 'produtos encontrados'}`
+  const termoExibido = searchParams.get('filter')?.trim()
+  const title = termoExibido
+    ? `Resultados para "${termoExibido}" - ${total} ${total === 1 ? 'produto' : 'produtos'}`
+    : `${total} ${total === 1 ? 'produto encontrado' : 'produtos encontrados'}`
 
   return (
     <Layout>
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-10 lg:px-20 lg:py-14">
-        {term && (
-          <p className="mb-8 text-base text-dark-gray-3">
-            Resultados para <strong className="text-dark-gray">{searchParams.get('filter')}</strong>
-          </p>
-        )}
-
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-10 lg:px-25 lg:py-14">
         <div className="flex flex-col gap-8 lg:flex-row">
           <aside className="w-full lg:w-[308px] lg:shrink-0">
             <div className="mb-6">
@@ -127,7 +124,7 @@ export default function ProductListingPage() {
 
           <div className="flex-1">
             <Section title={title} titleAlign="left">
-              <ProductListing products={visibleProducts} className="lg:grid-cols-3" />
+              <ProductListing products={visibleProducts} columns={3} />
             </Section>
           </div>
         </div>

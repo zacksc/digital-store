@@ -5,6 +5,9 @@ import { formatPrice } from '../../utils/format'
 type BuyBoxProps = {
   name: string
   reference: string
+  /** Linha de meta do Figma: "Categoria | Marca | REF: 000". */
+  category?: string
+  brand?: string
   /** Nota média do produto, exibida na caixa amarela. */
   stars: number
   /** Quantidade de avaliações recebidas. */
@@ -23,6 +26,8 @@ type BuyBoxProps = {
 export default function BuyBox({
   name,
   reference,
+  category,
+  brand,
   stars,
   rating,
   price,
@@ -35,9 +40,24 @@ export default function BuyBox({
   return (
     <div className="w-full">
       <h1 className="text-[32px] leading-tight font-bold text-dark-gray">{name}</h1>
-      <p className="mt-2 text-xs text-dark-gray-3">{reference}</p>
+      <p className="mt-2 text-xs text-dark-gray-3">
+        {[category, brand, reference].filter(Boolean).join(' | ')}
+      </p>
 
       <div className="mt-4 flex items-center gap-3">
+        {/* Cinco estrelas preenchidas proporcionalmente à nota. */}
+        <span className="flex items-center gap-0.5" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((position) => (
+            <img
+              key={position}
+              src={starIcon}
+              alt=""
+              width={16}
+              height={16}
+              className={position <= Math.round(stars) ? 'opacity-100' : 'opacity-25'}
+            />
+          ))}
+        </span>
         <span className="flex items-center gap-1 rounded bg-warning px-2 py-1 text-sm font-bold text-white">
           {stars.toFixed(1)}
           <img src={starIcon} alt="" aria-hidden="true" width={14} height={14} />

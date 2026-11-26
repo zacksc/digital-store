@@ -46,9 +46,11 @@ export default function ProductOptions({
                   isCircle ? 'h-[31px] w-[31px] rounded-full' : 'h-[46px] min-w-[46px] px-3'
                 } ${
                   isSelected
-                    ? 'border-2 border-primary'
+                    ? type === 'text'
+                      ? 'border-2 border-primary bg-primary text-white'
+                      : 'border-2 border-primary ring-2 ring-primary/40'
                     : 'border border-light-gray-2 hover:border-light-gray'
-                } ${type === 'text' ? 'text-2xl text-dark-gray-2' : ''}`}
+                } ${type === 'text' ? `text-base font-bold ${isSelected ? '' : 'text-dark-gray-2'}` : ''}`}
                 style={{
                   borderRadius: isCircle ? undefined : radius,
                   backgroundColor: type === 'color' ? option : undefined,

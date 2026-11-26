@@ -24,11 +24,15 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         height="570"
         radius="4px"
         showThumbs
+        slideClassName="bg-secondary/30"
+        fit="contain"
       />
 
       <BuyBox
         name={product.name}
         reference={product.reference}
+        category={product.category}
+        brand={product.brand}
         stars={product.stars}
         rating={product.rating}
         price={product.price}
