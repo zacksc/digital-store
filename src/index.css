@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/*
+ * Paleta oficial da documentação do Digital Store (seção 2 - Cores).
+ * Os nomes são usados direto nas classes do Tailwind: bg-primary, text-dark-gray-2 etc.
+ */
+@theme {
+  --color-primary: #c92071;
+  --color-secondary: #b5b6f2;
+  --color-tertiary: #991956;
+  --color-error: #ee4266;
+  --color-success: #52ca76;
+  --color-warning: #f6aa1c;
+
+  --color-dark-gray: #1f1f1f;
+  --color-dark-gray-2: #474747;
+  --color-dark-gray-3: #666666;
+  --color-light-gray: #8f8f8f;
+  --color-light-gray-2: #cccccc;
+  --color-light-gray-3: #f5f5f5;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-light-gray-3);
+  color: var(--color-dark-gray-2);
+  font-family: var(--font-sans);
+}
+
+/* Respeita quem pediu menos movimento no sistema operacional. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
