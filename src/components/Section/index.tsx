@@ -27,21 +27,36 @@ export default function Section({
 
   return (
     <section className={`w-full ${className}`}>
+      {/* No celular o título fica sempre à esquerda; a partir de `lg` o
+          alinhamento central do desktop volta a valer. */}
       <div
-        className={`mb-6 flex items-center gap-4 ${
-          isCentered ? 'justify-center' : 'justify-between'
+        className={`mb-6 flex items-center justify-between gap-4 ${
+          isCentered ? 'lg:justify-center' : ''
         }`}
       >
-        <h2 className={`text-2xl font-bold text-dark-gray-2 ${isCentered ? 'text-center' : ''}`}>
+        <h2
+          className={`text-lg font-bold text-dark-gray-2 lg:text-2xl ${
+            isCentered ? 'lg:text-center' : ''
+          }`}
+        >
           {title}
         </h2>
 
         {link && (
           <Link
             to={link.href}
-            className="text-lg text-primary underline transition-colors hover:text-tertiary"
+            className="flex shrink-0 items-center gap-2 text-base text-primary transition-colors hover:text-tertiary lg:text-lg"
           >
             {link.text}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </Link>
         )}
       </div>

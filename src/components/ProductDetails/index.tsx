@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useStore } from '../../context/StoreContext'
 import type { Product } from '../../types'
 import BuyBox from '../BuyBox'
 import Gallery from '../Gallery'
@@ -15,6 +17,14 @@ type ProductDetailsProps = {
 export default function ProductDetails({ product }: ProductDetailsProps) {
   const [size, setSize] = useState(product.sizes[0])
   const [color, setColor] = useState(product.colors[0])
+  const { addItem } = useStore()
+  const navigate = useNavigate()
+
+  /** Põe o produto escolhido no carrinho e leva para a página do carrinho. */
+  function handleBuy() {
+    addItem(product, size, color)
+    navigate('/carrinho')
+  }
 
   return (
     <div className="grid gap-10 lg:grid-cols-[700px_1fr] lg:gap-16">
@@ -38,6 +48,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         price={product.price}
         priceDiscount={product.priceDiscount}
         description={product.description}
+        onBuy={handleBuy}
       >
         <div>
           <h3 className="mb-3 text-base font-bold text-dark-gray-2">Tamanho</h3>

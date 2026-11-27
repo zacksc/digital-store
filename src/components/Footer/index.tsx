@@ -27,9 +27,6 @@ const CONTATO: FooterInformation[] = [
   { text: '(85) 3051-3411', link: 'tel:+558530513411' },
 ]
 
-/* Calculado uma vez, fora da renderização, para o componente ser puro. */
-const ANO_ATUAL = new Date().getFullYear()
-
 const REDES = [
   { name: 'Facebook', icon: facebook, href: 'https://facebook.com' },
   { name: 'Instagram', icon: instagram, href: 'https://instagram.com' },
@@ -41,12 +38,12 @@ export default function Footer() {
   return (
     <footer className="bg-dark-gray text-white">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-12 lg:px-20 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[2fr_1fr_1fr_1.5fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[2fr_1fr_1fr_1.5fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Logo variant="footer" />
             <p className="mt-6 max-w-[300px] text-sm text-white">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque dictum, erat
-              vitae tincidunt molestie, nulla risus aliquet nisi, in rhoncus quam risus eu nibh.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+              incididunt ut labore et dolore.
             </p>
             <ul className="mt-6 flex items-center gap-4">
               {REDES.map((rede) => (
@@ -67,13 +64,13 @@ export default function Footer() {
 
           <FooterInformations title="Informação" informations={INFORMACOES} />
           <FooterInformations title="Categorias" informations={CATEGORIAS} />
-          <FooterInformations title="Contato" informations={CONTATO} />
+          <div className="col-span-2 lg:col-span-1">
+            <FooterInformations title="Contato" informations={CONTATO} />
+          </div>
         </div>
 
         <hr className="mt-12 border-dark-gray-2" />
-        <p className="mt-6 text-center text-sm text-white">
-          &copy; {ANO_ATUAL} Digital Store
-        </p>
+        <p className="mt-6 text-center text-sm text-white">&copy; 2022 Digital College</p>
       </div>
     </footer>
   )

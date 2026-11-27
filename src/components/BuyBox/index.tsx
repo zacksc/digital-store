@@ -18,6 +18,8 @@ type BuyBoxProps = {
   description: string
   /** Variações do produto, normalmente <ProductOptions />. */
   children?: ReactNode
+  /** Ação do botão COMPRAR. */
+  onBuy?: () => void
 }
 
 /**
@@ -34,6 +36,7 @@ export default function BuyBox({
   priceDiscount,
   description,
   children,
+  onBuy,
 }: BuyBoxProps) {
   const hasDiscount = priceDiscount !== undefined
 
@@ -85,7 +88,8 @@ export default function BuyBox({
 
       <button
         type="button"
-        className="mt-8 h-[60px] w-full max-w-[220px] rounded bg-warning text-base font-bold text-white transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-dark-gray focus-visible:outline-none"
+        onClick={onBuy}
+        className="mt-8 h-[60px] w-full rounded bg-warning lg:max-w-[220px] text-base font-bold text-white transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-dark-gray focus-visible:outline-none"
       >
         COMPRAR
       </button>

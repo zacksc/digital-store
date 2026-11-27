@@ -13,6 +13,8 @@ export type Product = {
   rating: number
   description: string
   brand: string
+  /** Tipo do produto mostrado acima do nome no cartão, por exemplo "Tênis". */
+  type: string
   category: string
   gender: string
   state: string
@@ -36,4 +38,45 @@ export type FooterInformation = {
 export type FilterOption = {
   text: string
   value?: string
+}
+
+/** Linha do carrinho: um produto em um tamanho e uma cor. */
+export type CartItem = {
+  /** Identificador da linha: produto + tamanho + cor. */
+  key: string
+  productId: string
+  name: string
+  image: string
+  price: number
+  priceDiscount?: number
+  size: string
+  color: string
+  quantity: number
+}
+
+/** Dados da pessoa logada, mostrados em "Minhas Informações". */
+export type Account = {
+  name: string
+  cpf: string
+  email: string
+  phone: string
+  address: string
+  district: string
+  city: string
+  zip: string
+  complement: string
+}
+
+/** Situação de um pedido na tela "Meus Pedidos". */
+export type OrderStatus = 'Produto em trânsito' | 'Finalizado' | 'Cancelado'
+
+/** Pedido fechado, guardado para a tela "Meus Pedidos". */
+export type Order = {
+  id: string
+  number: string
+  createdAt: string
+  status: OrderStatus
+  items: CartItem[]
+  total: number
+  account: Account
 }

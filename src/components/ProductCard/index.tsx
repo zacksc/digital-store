@@ -36,7 +36,7 @@ export default function ProductCard({
     <>
       <div className="relative overflow-hidden rounded bg-white">
         {hasDiscount && (
-          <span className="absolute top-3 left-3 z-10 rounded-full bg-success/25 px-3 py-1 text-xs font-bold text-success">
+          <span className="absolute top-3 left-3 z-10 rounded-full bg-badge px-4 py-1.5 text-xs font-bold text-dark-gray">
             {discountPercent(price, priceDiscount)}% OFF
           </span>
         )}
@@ -58,15 +58,17 @@ export default function ProductCard({
         <span
           className={
             hasDiscount
-              ? 'text-base text-light-gray line-through'
-              : 'text-2xl font-bold text-dark-gray'
+              ? 'text-sm text-light-gray line-through lg:text-base'
+              : 'text-lg font-bold text-dark-gray lg:text-2xl'
           }
         >
           {formatPrice(price)}
         </span>
 
         {hasDiscount && (
-          <span className="text-2xl font-bold text-dark-gray">{formatPrice(priceDiscount)}</span>
+          <span className="text-lg font-bold text-dark-gray lg:text-2xl">
+            {formatPrice(priceDiscount)}
+          </span>
         )}
       </p>
     </>

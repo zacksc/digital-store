@@ -43,7 +43,7 @@ export default function ProductViewPage() {
           items={[
             { label: 'Home', to: '/' },
             { label: 'Produtos', to: '/produtos' },
-            { label: product.category, to: `/produtos?filter=${product.category}` },
+            { label: product.type, to: `/produtos?filter=${product.type}` },
             { label: product.brand, to: `/produtos?filter=${product.brand}` },
             { label: product.name },
           ]}

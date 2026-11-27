@@ -3,7 +3,7 @@ import ProductCard from '../ProductCard'
 
 /** Campos mínimos que a listagem precisa de cada produto. */
 export type ListedProduct = Pick<Product, 'name' | 'image' | 'price'> &
-  Partial<Pick<Product, 'priceDiscount' | 'id' | 'category'>>
+  Partial<Pick<Product, 'priceDiscount' | 'id' | 'type'>>
 
 type ProductListingProps = {
   /** Lista de produtos renderizada com o componente <ProductCard />. */
@@ -41,7 +41,7 @@ export default function ProductListing({
           name={product.name}
           price={product.price}
           priceDiscount={product.priceDiscount}
-          category={product.category}
+          category={product.type}
         />
       ))}
     </div>

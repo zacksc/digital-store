@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { FilterOption } from '../../types'
+import Choice from '../Choice'
 
 type FilterGroupProps = {
   title: string
@@ -26,28 +27,23 @@ export default function FilterGroup({
 
   return (
     <fieldset className="border-0 p-0">
-      <legend className="mb-3 text-sm font-bold text-dark-gray-2">{title}</legend>
+      <legend className="mb-3 text-base font-bold text-dark-gray-2">{title}</legend>
 
       <div className="flex flex-col gap-3">
         {options.map((option) => {
           const value = option.value ?? option.text
-          const inputId = `${groupId}-${value}`
 
           return (
-            <div key={value} className="flex items-center gap-3">
-              <input
-                id={inputId}
-                type={inputType}
-                name={inputType === 'radio' ? groupId : undefined}
-                value={value}
-                checked={selected.includes(value)}
-                onChange={() => onChange(value)}
-                className="h-[22px] w-[22px] shrink-0 cursor-pointer accent-primary"
-              />
-              <label htmlFor={inputId} className="cursor-pointer text-base text-dark-gray-2">
-                {option.text}
-              </label>
-            </div>
+            <Choice
+              key={value}
+              type={inputType}
+              name={inputType === 'radio' ? groupId : undefined}
+              value={value}
+              checked={selected.includes(value)}
+              onChange={() => onChange(value)}
+            >
+              {option.text}
+            </Choice>
           )
         })}
       </div>

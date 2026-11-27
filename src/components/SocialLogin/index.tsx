@@ -5,9 +5,10 @@ type SocialLoginProps = {
 /** Atalhos de acesso por Google e Facebook exibidos abaixo do botão principal. */
 export default function SocialLogin({ label = 'Ou faça login com' }: SocialLoginProps) {
   return (
-    <div className="mt-6 flex items-center justify-center gap-4">
-      <span className="text-sm text-dark-gray-2">{label}</span>
+    <div className="mt-6 flex flex-col items-center gap-4">
+      <span className="text-base text-dark-gray-2">{label}</span>
 
+      <div className="flex items-center gap-6">
       <button
         type="button"
         aria-label="Entrar com Google"
@@ -43,6 +44,7 @@ export default function SocialLogin({ label = 'Ou faça login com' }: SocialLogi
           />
         </svg>
       </button>
+      </div>
     </div>
   )
 }

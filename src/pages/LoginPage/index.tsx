@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useStore } from '../../context/StoreContext'
 import SocialLogin from '../../components/SocialLogin'
 import TextField from '../../components/TextField'
 import AuthLayout from '../AuthLayout'
@@ -8,12 +9,24 @@ import AuthLayout from '../AuthLayout'
 export default function LoginPage() {
   const [login, setLogin] = useState('')
   const [senha, setSenha] = useState('')
+  const navigate = useNavigate()
+  const { signIn } = useStore()
+
+  /*
+   * Sem back-end, entrar apenas liga a conta de demonstração — a mesma pessoa
+   * que aparece nas telas do Figma.
+   */
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault()
+    signIn(login.includes('@') ? { email: login } : undefined)
+    navigate('/minhas-informacoes')
+  }
 
   return (
     <AuthLayout>
       <div className="rounded bg-white p-8 lg:p-10">
-        <h1 className="text-[32px] leading-tight font-bold text-dark-gray">Acesse sua conta</h1>
-        <p className="mt-2 text-base text-dark-gray-2">
+        <h1 className="text-center text-[32px] leading-tight font-bold text-dark-gray lg:text-left">Acesse sua conta</h1>
+        <p className="mt-2 text-center text-base text-dark-gray-2 lg:text-left">
           Novo cliente? Então registre-se{' '}
           <Link to="/cadastro" className="underline transition-colors hover:text-primary">
             aqui
@@ -23,7 +36,7 @@ export default function LoginPage() {
 
         <form
           className="mt-8 flex flex-col gap-6"
-          onSubmit={(event) => event.preventDefault()}
+          onSubmit={handleSubmit}
         >
           <TextField
             label="Login"
